@@ -7,749 +7,366 @@
 
   <!-- PWA COMPATIBILITY -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#070a14">
+  <meta name="theme-color" content="#f5f3ff" id="metaThemeColor">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="BRC Store">
   <link rel="apple-touch-icon" href="logo.jpeg">
 
+  <!-- FONT & ICONS -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
+    /* =========================================
+       THEME 1: LIGHT MODE (VIOLET GRADIENT)
+       ========================================= */
     :root {
-      --bg: #f4f6fc;
-      --card-bg: #ffffff;
-      --card-border: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --accent-grad: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
-      --primary: #6366f1;
-      --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-      --badge-bg: #f1f5f9;
-      --input-bg: #f8fafc;
-      --banner-grad: linear-gradient(135deg, #f1f3fd 0%, #eef2ff 100%);
-      --box-kredensial-bg: #fefce8;
-      --box-kredensial-border: #fef08a;
+      --bg: #f5f3ff;
+      --card-bg: rgba(255, 255, 255, 0.7);
+      --card-border: rgba(139, 92, 246, 0.2);
+      --text: #1e1b4b;
+      --text-muted: #6b7280;
+      --accent-grad: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);
+      --primary: #8b5cf6;
+      --card-shadow: 0 10px 30px rgba(139, 92, 246, 0.08);
+      --input-bg: rgba(255, 255, 255, 0.9);
       --warning-bg: #fffbeb;
       --warning-border: #fde68a;
       --warning-text: #b45309;
     }
+    
+    /* =========================================
+       THEME 2: DARK MODE (DEEP BLUE)
+       ========================================= */
     [data-theme="dark"] {
-      --bg: #070a14;
-      --card-bg: #0e1424;
-      --card-border: #1e293b;
+      --bg: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.6);
+      --card-border: rgba(56, 189, 248, 0.15);
       --text: #f8fafc;
       --text-muted: #94a3b8;
-      --accent-grad: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
-      --primary: #8b5cf6;
-      --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-      --badge-bg: #131c31;
-      --input-bg: #12192c;
-      --banner-grad: linear-gradient(135deg, #10162a 0%, #171f38 100%);
-      --box-kredensial-bg: #1c1a14;
-      --box-kredensial-border: #423815;
-      --warning-bg: #1f1b0d;
-      --warning-border: #4a3e14;
+      --accent-grad: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+      --primary: #38bdf8;
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      --input-bg: rgba(15, 23, 42, 0.8);
+      --warning-bg: rgba(245, 158, 11, 0.1);
+      --warning-border: rgba(245, 158, 11, 0.2);
       --warning-text: #fbbf24;
     }
     
+    /* =========================================
+       THEME 3: NEON MODE (CYBERPUNK)
+       ========================================= */
     [data-theme="neon"] {
-      --bg: #04060d;
-      --card-bg: linear-gradient(145deg, rgba(13, 19, 36, 0.95) 0%, rgba(18, 12, 38, 0.92) 100%);
-      --card-border: transparent;
+      --bg: #03050a;
+      --card-bg: rgba(10, 14, 25, 0.4);
+      --card-border: rgba(0, 242, 254, 0.2);
       --text: #ffffff;
       --text-muted: #8ea5c8;
       --accent-grad: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #9b51e0 100%);
       --primary: #00f2fe;
-      --card-shadow: 0 10px 30px -5px rgba(0, 242, 254, 0.12), 0 0 25px rgba(155, 81, 224, 0.1);
-      --badge-bg: rgba(0, 242, 254, 0.08);
-      --input-bg: rgba(8, 12, 24, 0.85);
-      --banner-grad: linear-gradient(135deg, rgba(0, 242, 254, 0.12) 0%, rgba(155, 81, 224, 0.14) 100%);
-      --box-kredensial-bg: linear-gradient(135deg, rgba(0, 242, 254, 0.06) 0%, rgba(155, 81, 224, 0.08) 100%);
-      --box-kredensial-border: transparent;
+      --card-shadow: 0 10px 40px rgba(0, 242, 254, 0.1);
+      --input-bg: rgba(5, 8, 15, 0.8);
       --warning-bg: rgba(245, 158, 11, 0.1);
-      --warning-border: transparent;
+      --warning-border: rgba(245, 158, 11, 0.2);
       --warning-text: #fbbf24;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background-color: var(--bg); color: var(--text); min-height: 100vh; transition: 0.25s; overflow-x: hidden; position: relative; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; position: relative; transition: all 0.5s ease; }
 
-    [data-theme="neon"] body::before {
-      content: "";
-      position: fixed;
-      top: -10%;
-      left: 20%;
-      width: 450px;
-      height: 450px;
-      background: radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, rgba(155, 81, 224, 0.08) 60%, transparent 80%);
-      filter: blur(80px);
-      pointer-events: none;
-      z-index: 0;
+    body::before {
+      content: ""; position: fixed; top: -10%; left: 10%; width: 50vw; height: 50vw;
+      background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+      opacity: 0.1; filter: blur(100px); pointer-events: none; z-index: 0;
+      animation: pulseGlow 6s infinite alternate; transition: all 0.5s ease;
     }
-    [data-theme="neon"] body::after {
-      content: "";
-      position: fixed;
-      bottom: -10%;
-      right: 10%;
-      width: 450px;
-      height: 450px;
-      background: radial-gradient(circle, rgba(155, 81, 224, 0.14) 0%, rgba(0, 242, 254, 0.06) 60%, transparent 80%);
-      filter: blur(80px);
-      pointer-events: none;
-      z-index: 0;
-    }
+    @keyframes pulseGlow { 0% { opacity: 0.05; transform: scale(0.9); } 100% { opacity: 0.15; transform: scale(1.1); } }
 
-    #loadingScreen {
-      position: fixed; inset: 0; background: var(--bg); z-index: 99999;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
-    }
-    .spinner-wrap {
-      position: relative; width: 80px; height: 80px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .spinner-ring {
-      position: absolute; inset: 0; border-radius: 50%;
-      border: 3px solid transparent; border-top-color: #06b6d4; border-right-color: var(--primary);
-      animation: spin 0.9s linear infinite;
-    }
-    .spinner-logo-img {
-      width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-    }
-    @keyframes spin { 100% { transform: rotate(360deg); } }
-
+    #loadingScreen { position: fixed; inset: 0; background: var(--bg); z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; transition: 0.3s; }
+    
     .top-nav {
       background: var(--card-bg); border-bottom: 1px solid var(--card-border);
-      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 100; gap: 8px; width: 100%;
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      padding: 12px 20px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      transition: all 0.3s ease;
     }
-    .brand-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .brand-logo-nav {
-      width: 32px; height: 32px; border-radius: 8px; object-fit: cover;
-      border: 1px solid var(--card-border); flex-shrink: 0;
-    }
-    .brand-title { font-size: 13px; font-weight: 800; letter-spacing: 0.5px; white-space: nowrap; }
-    .status-pill-online {
-      background: rgba(16, 185, 129, 0.15); color: #10b981; font-size: 9px;
-      font-weight: 800; padding: 3px 8px; border-radius: 20px; white-space: nowrap;
-    }
-    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    
-    .toggle-box {
-      background: var(--input-bg); border: 1px solid var(--card-border);
-      border-radius: 20px; display: flex; padding: 2px; gap: 2px;
-    }
-    .togg-btn {
-      background: none; border: none; color: var(--text-muted); padding: 5px 8px;
-      border-radius: 12px; cursor: pointer; font-size: 11px; transition: 0.15s;
-    }
-    .togg-btn.active { background: var(--accent-grad); color: #fff; }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .brand-logo-nav { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; border: 1px solid var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .brand-title { font-size: 14px; font-weight: 900; letter-spacing: 0.5px; }
 
-    .user-pill {
-      background: var(--input-bg); border: 1px solid var(--card-border);
-      padding: 4px 8px; border-radius: 10px; font-size: 11px; font-weight: 700;
-      display: flex; align-items: center; gap: 4px; white-space: nowrap;
-    }
-    .kode-badge { background: #e0e7ff; color: #4338ca; padding: 2px 6px; border-radius: 6px; font-size: 9px; font-weight: 800; }
-    .btn-keluar {
-      border: 1px solid #fee2e2; background: #fff1f2; color: #e11d48;
-      padding: 6px 10px; border-radius: 10px; cursor: pointer; font-size: 11px; font-weight: 700;
-      display: flex; align-items: center; gap: 4px; white-space: nowrap;
-    }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .toggle-box { background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 20px; display: flex; padding: 3px; gap: 3px; }
+    .togg-btn { background: none; border: none; color: var(--text-muted); padding: 6px 10px; border-radius: 16px; cursor: pointer; font-size: 12px; transition: 0.3s; }
+    .togg-btn.active { background: var(--accent-grad); color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
 
-    .portal-container {
-      width: 100%;
-      margin: 0 auto;
-      transition: all 0.25s ease;
-      position: relative;
-      z-index: 1;
-    }
+    .portal-container { width: 100%; margin: 0 auto; padding: 20px; position: relative; z-index: 1; max-width: 1200px; }
 
     #warningExpBanner {
       background: var(--warning-bg); border: 1px solid var(--warning-border);
-      border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; display: none;
-      align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      border-radius: 16px; padding: 14px 18px; margin-bottom: 20px; display: none;
+      align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
     }
-    .warning-left { display: flex; align-items: center; gap: 8px; color: var(--warning-text); }
-
-    .welcome-card {
-      background: var(--banner-grad); border: 1px solid var(--card-border);
-      border-radius: 18px; padding: 18px 16px; margin-bottom: 14px; box-shadow: var(--card-shadow);
-      width: 100%;
-    }
-    .sub-badge {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 10px;
-      font-weight: 800; color: #10b981; background: rgba(16, 185, 129, 0.12);
-      padding: 4px 8px; border-radius: 14px; margin-bottom: 10px;
-    }
-    .welcome-title { font-size: 22px; font-weight: 900; line-height: 1.2; margin-bottom: 6px; }
-    .welcome-title span { background: var(--accent-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .welcome-subtitle { color: var(--text-muted); font-size: 12px; margin-bottom: 14px; line-height: 1.5; }
-    .welcome-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pill {
-      background: var(--card-bg); border: 1px solid var(--card-border);
-      padding: 5px 8px; border-radius: 8px; font-size: 11px; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted);
-    }
+    .warning-left { display: flex; align-items: center; gap: 10px; color: var(--warning-text); }
+    .real-img-small { width: 32px; height: 32px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
 
     .card-info {
-      background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: 18px; padding: 16px; margin-bottom: 16px; box-shadow: var(--card-shadow);
-      width: 100%;
+      background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px;
+      padding: 24px; margin-bottom: 30px; box-shadow: var(--card-shadow); backdrop-filter: blur(12px);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
     }
-    .info-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
-    .info-profile { display: flex; align-items: center; gap: 10px; }
-    .icon-store {
-      width: 40px; height: 40px; border-radius: 12px; background: var(--accent-grad);
-      color: white; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
-    }
-    .status-row { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.6; }
-    .perm-banner {
-      background: var(--banner-grad); border: 1px solid var(--card-border);
-      border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 10px;
+    .kode-badge { background: rgba(139, 92, 246, 0.15); color: var(--primary); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; border: 1px solid var(--card-border); }
+    [data-theme="dark"] .kode-badge { background: rgba(56, 189, 248, 0.15); }
+    [data-theme="neon"] .kode-badge { background: rgba(0, 242, 254, 0.15); }
+
+    .info-sewa-box {
+      background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 14px;
+      padding: 12px 16px; font-size: 12px; color: var(--text-muted); line-height: 1.6;
     }
 
-    .modul-section-head {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      margin-bottom: 12px; flex-wrap: wrap; gap: 6px;
-    }
-    .modul-badge {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 10px;
-      font-weight: 800; color: #6366f1; background: rgba(99, 102, 241, 0.12);
-      padding: 3px 8px; border-radius: 12px; margin-bottom: 4px;
-    }
-
-    .modules-grid { display: grid; gap: 12px; width: 100%; }
+    .modules-grid { display: grid; gap: 24px; width: 100%; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
 
     .module-card {
-      background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: 18px; padding: 16px; display: flex; flex-direction: column;
-      justify-content: space-between; box-shadow: var(--card-shadow); width: 100%;
+      position: relative; background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 28px; padding: 30px 24px; 
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      box-shadow: var(--card-shadow); backdrop-filter: blur(12px);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      overflow: hidden;
     }
-    .mod-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-    .mod-icon-box {
-      width: 38px; height: 38px; border-radius: 10px; background: var(--input-bg);
-      border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center;
-      color: var(--primary); font-size: 16px;
+
+    .module-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+      background: var(--accent-grad); opacity: 0; transition: 0.4s;
     }
-    .mod-title { font-size: 15px; font-weight: 800; margin-bottom: 2px; text-transform: uppercase; }
-    .mod-desc { font-size: 11px; color: var(--text-muted); line-height: 1.4; margin-bottom: 12px; }
+
+    .module-card:hover {
+      transform: translateY(-8px); border-color: var(--primary);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1), 0 0 20px rgba(139, 92, 246, 0.2);
+    }
+    [data-theme="neon"] .module-card:hover { box-shadow: 0 20px 50px rgba(0, 242, 254, 0.2); }
+    .module-card:hover::before { opacity: 1; }
+
+    .real-icon-stage {
+      position: relative; width: 120px; height: 120px; margin-bottom: 24px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    
+    .real-mod-img {
+      width: 90px; height: 90px; object-fit: contain;
+      filter: drop-shadow(0 15px 15px rgba(0,0,0,0.25));
+      animation: floatImage 4s ease-in-out infinite;
+      position: relative; z-index: 2;
+    }
+    @keyframes floatImage { 
+      0% { transform: translateY(0px); } 
+      50% { transform: translateY(-12px); } 
+      100% { transform: translateY(0px); } 
+    }
+
+    .real-icon-stage::after {
+      content: ''; position: absolute; bottom: 0px; width: 70px; height: 10px;
+      background: var(--icon-glow, var(--primary)); filter: blur(15px); border-radius: 50%;
+      opacity: 0.6; animation: breatheGlow 4s ease-in-out infinite; z-index: 1;
+    }
+    @keyframes breatheGlow { 
+      0% { opacity: 0.4; transform: scale(0.9); } 
+      50% { opacity: 0.8; transform: scale(1.3); } 
+      100% { opacity: 0.4; transform: scale(0.9); } 
+    }
+
+    .mod-title { font-size: 20px; font-weight: 900; letter-spacing: 0.5px; margin-bottom: 8px; text-transform: uppercase; }
+    .mod-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; font-weight: 500; margin-bottom: 24px; padding: 0 10px; }
 
     .kredensial-box {
-      background: var(--box-kredensial-bg); border: 1px solid var(--box-kredensial-border);
-      border-radius: 12px; padding: 10px; margin-bottom: 12px; font-size: 11px;
-    }
-    .kred-label { color: #d97706; font-weight: 700; margin-bottom: 6px; display: flex; justify-content: space-between; font-size: 10px; }
-    [data-theme="neon"] .kred-label { color: #00f2fe; }
-    .kred-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .kred-pill {
-      background: var(--card-bg); border: 1px solid var(--card-border);
-      padding: 5px 8px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;
-      font-size: 10px; font-weight: 600;
+      width: 100%; background: var(--input-bg); border: 1px dashed var(--card-border);
+      border-radius: 14px; padding: 14px; margin-bottom: 20px;
+      display: flex; justify-content: space-between; font-size: 11px; font-weight: 700;
     }
 
-    .btn-open-modul {
-      width: 100%; padding: 11px; border: none; border-radius: 12px;
-      background: var(--accent-grad); color: white; font-weight: 800; font-size: 12px;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    .btn-launch-modern {
+      width: 100%; background: rgba(139, 92, 246, 0.1); color: var(--primary);
+      border: 1px solid var(--primary); border-radius: 14px; padding: 14px;
+      font-weight: 800; font-size: 13px; cursor: pointer; text-transform: uppercase;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: all 0.3s;
+    }
+    [data-theme="dark"] .btn-launch-modern { background: rgba(56, 189, 248, 0.1); }
+    [data-theme="neon"] .btn-launch-modern { background: rgba(0, 242, 254, 0.1); }
+    
+    .module-card:hover .btn-launch-modern {
+      background: var(--accent-grad); color: #fff; border-color: transparent;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15); letter-spacing: 1px;
     }
 
-    /* VIEWER MODAL - TAMPILAN BERSIH TANPA TOMBOL EKSTERNAL */
+    /* AUTH & MODALS */
+    #authContainer { width: 100%; max-width: 500px; margin: 40px auto; }
+    .auth-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 28px; padding: 30px; backdrop-filter: blur(12px); box-shadow: var(--card-shadow); }
+    .form-input { width: 100%; background: var(--input-bg); border: 1px solid var(--card-border); padding: 14px; border-radius: 12px; color: var(--text); outline: none; margin-bottom: 16px; font-size: 14px; transition: 0.3s; }
+    .form-input:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(139,92,246,0.1); }
+    .btn-auth { width: 100%; background: var(--accent-grad); color: #fff; border: none; padding: 16px; border-radius: 14px; font-weight: 800; cursor: pointer; transition: 0.3s; }
+    .btn-auth:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+
     #iframeViewerModal { position: fixed; inset: 0; background: var(--bg); z-index: 99998; display: none; flex-direction: column; }
-    .viewer-header {
-      height: 54px; background: var(--card-bg); border-bottom: 1px solid var(--card-border);
-      display: flex; align-items: center; justify-content: space-between; padding: 0 14px;
-      gap: 10px;
-    }
-    .btn-viewer-back {
-      background: var(--input-bg); border: 1px solid var(--card-border); color: var(--text);
-      padding: 7px 12px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 11px;
-      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-    }
-
-    .iframe-box { flex: 1; width: 100%; height: calc(100vh - 54px); }
-    #internalFrame { width: 100%; height: 100%; border: none; }
-
-    #authContainer { width: 100%; max-width: 900px; margin: 10px auto; display: grid; gap: 16px; align-items: center; }
-    .auth-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 20px; box-shadow: var(--card-shadow); width: 100%; }
-    .form-group { margin-bottom: 12px; }
-    .form-label { display: block; font-size: 10px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
-    .form-input, .form-select {
-      width: 100%; background: var(--input-bg); border: 1px solid var(--card-border);
-      padding: 10px 12px; border-radius: 10px; color: var(--text); outline: none; font-size: 13px;
-    }
-
-    .modern-footer { margin-top: 30px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 14px; width: 100%; }
-    .footer-alert-card {
-      background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: 18px; padding: 16px; display: flex; gap: 12px;
-      box-shadow: var(--card-shadow); position: relative; overflow: hidden; flex-direction: column;
-    }
-    .footer-alert-card::before { content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--accent-grad); }
-    .footer-alert-icon {
-      width: 36px; height: 36px; border-radius: 10px; background: rgba(99, 102, 241, 0.1);
-      color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
-    }
-    .footer-alert-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
-    .badge-internal { background: rgba(239, 68, 68, 0.12); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.25); font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
-    .badge-system { background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.25); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
-    .footer-desc { font-size: 11px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px; }
-    .footer-rules-grid { display: grid; gap: 8px; }
-    .rule-item {
-      background: var(--input-bg); border: 1px solid var(--card-border);
-      border-radius: 10px; padding: 8px 10px; font-size: 11px; color: var(--text-muted);
-      display: flex; align-items: flex-start; gap: 8px; line-height: 1.4;
-    }
-    .footer-bottom-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 4px; border-top: 1px dashed var(--card-border); font-size: 11px;
-      color: var(--text-muted); flex-wrap: wrap; gap: 8px;
-    }
-
-    #expiredModal {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(6px);
-      z-index: 100000; display: none; align-items: center; justify-content: center; padding: 16px;
-    }
-    .expired-card {
-      background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: 20px; padding: 24px 20px; max-width: 400px; width: 100%;
-      text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-    }
-    .expired-icon-wrap {
-      width: 52px; height: 52px; border-radius: 16px; background: rgba(239, 68, 68, 0.1);
-      color: #ef4444; display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 14px; font-size: 22px;
-    }
-    .expired-title { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
-    .expired-msg { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 18px; }
-    .btn-close-modal {
-      width: 100%; padding: 11px; border-radius: 10px; border: none;
-      background: var(--input-bg); color: var(--text); font-weight: 700; font-size: 12px; cursor: pointer;
-    }
-
-    #customAlertModal {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(4px);
-      z-index: 100005; display: none; align-items: center; justify-content: center; padding: 16px;
-    }
-    .alert-box-card {
-      background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: 18px; padding: 22px 18px; max-width: 340px; width: 100%;
-      text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-    }
-    .alert-icon-wrap {
-      width: 44px; height: 44px; border-radius: 12px; background: rgba(99, 102, 241, 0.1);
-      color: var(--primary); display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 10px; font-size: 18px;
-    }
-    .alert-title-txt { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
-    .alert-msg-txt { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px; }
-
-    /* VIEW MODE LAYOUT */
-    body[data-view="phone"] .portal-container { max-width: 100% !important; padding: 12px 10px !important; }
-    body[data-view="phone"] .modules-grid { grid-template-columns: 1fr !important; }
-    body[data-view="phone"] #authContainer { grid-template-columns: 1fr !important; }
-    body[data-view="phone"] .footer-alert-card { flex-direction: column !important; }
-    body[data-view="phone"] .footer-rules-grid { grid-template-columns: 1fr !important; }
-    body[data-view="phone"] .brand-title { display: none; }
-
-    body[data-view="normal"] .portal-container { max-width: 480px !important; padding: 14px 12px !important; }
-    body[data-view="normal"] .modules-grid { grid-template-columns: 1fr !important; }
-    body[data-view="normal"] #authContainer { grid-template-columns: 1fr !important; }
-    body[data-view="normal"] .footer-alert-card { flex-direction: column !important; }
-    body[data-view="normal"] .footer-rules-grid { grid-template-columns: 1fr !important; }
-    body[data-view="normal"] .brand-title { display: none; }
-
-    body[data-view="desktop"] .portal-container { max-width: 1200px !important; padding: 18px 16px !important; }
-    body[data-view="desktop"] .modules-grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important; }
-    body[data-view="desktop"] #authContainer { grid-template-columns: 1.1fr 0.9fr !important; }
-    body[data-view="desktop"] .footer-alert-card { flex-direction: row !important; }
-    body[data-view="desktop"] .footer-rules-grid { grid-template-columns: 1fr 1fr !important; }
-    body[data-view="desktop"] .brand-title { display: inline-block; }
+    .viewer-header { height: 60px; background: var(--card-bg); border-bottom: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; backdrop-filter: blur(16px); }
+    .btn-viewer-back { background: var(--input-bg); border: 1px solid var(--card-border); color: var(--text); padding: 8px 16px; border-radius: 12px; cursor: pointer; font-weight: 800; font-size: 12px; transition: 0.2s; }
+    .btn-viewer-back:hover { background: var(--text); color: var(--bg); }
+    #internalFrame { width: 100%; height: calc(100vh - 60px); border: none; }
   </style>
 </head>
-<body data-theme="light" data-view="phone">
+<body data-theme="light">
 
   <div id="loadingScreen">
-    <div class="spinner-wrap">
-      <div class="spinner-ring"></div>
-      <img src="logo.jpeg" alt="Logo" class="spinner-logo-img">
-    </div>
-    <span style="font-size: 11px; letter-spacing: 2px; font-weight: 700;">CONNECTING SECURE NODE...</span>
-  </div>
-
-  <div id="expiredModal">
-    <div class="expired-card">
-      <div class="expired-icon-wrap"><i class="fa-solid fa-lock"></i></div>
-      <h3 class="expired-title">Pemberitahuan Layanan Operasional</h3>
-      <p class="expired-msg" id="expiredModalMsg">
-        Masa berlaku langganan akses operasional toko Anda telah berakhir. Seluruh modul dan node sistem telah dinonaktifkan secara otomatis.<br><br>
-        Silakan menghubungi <strong>Administrator</strong> untuk mengajukan permohonan perpanjangan masa sewa layanan agar akses dapat diaktifkan kembali. Terima kasih atas kerja sama Anda.
-      </p>
-      <button class="btn-close-modal" onclick="closeExpiredModal()">Tutup & Kembali</button>
-    </div>
-  </div>
-
-  <div id="customAlertModal">
-    <div class="alert-box-card">
-      <div class="alert-icon-wrap" id="alertIconWrap">
-        <i class="fa-solid fa-circle-exclamation" id="alertIconElem"></i>
-      </div>
-      <h4 class="alert-title-txt" id="alertTitleTxt">Pemberitahuan</h4>
-      <p class="alert-msg-txt" id="alertMsgTxt">-</p>
-      <button class="btn-open-modul" onclick="closeCustomAlert()" style="padding: 10px;">Mengerti</button>
-    </div>
+    <img src="logo.jpeg" alt="Logo" style="width: 70px; height: 70px; border-radius: 18px; box-shadow: var(--card-shadow); margin-bottom: 10px;">
+    <!-- REAL IMAGE LOADING -->
+    <img src="https://img.icons8.com/fluency/96/artificial-intelligence.png" class="real-mod-img" style="width: 70px; height: 70px;">
+    <span style="font-size: 12px; letter-spacing: 3px; font-weight: 800; color: var(--primary);">INITIALIZING CORTEX...</span>
   </div>
 
   <header class="top-nav">
     <div class="brand-left">
       <img src="logo.jpeg" alt="Logo Brand" class="brand-logo-nav">
-      <div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span class="brand-title">BRANDRETAILCORTEX.STORE</span>
-          <span class="status-pill-online">ONLINE</span>
-        </div>
-      </div>
+      <span class="brand-title">CORTEX ENTERPRISE</span>
     </div>
-
     <div class="top-actions">
-      <!-- 3 MODE TAMPILAN: PHONE, NORMAL, DESKTOP -->
       <div class="toggle-box">
-        <button id="btnViewPhone" class="togg-btn active" onclick="setViewMode('phone')" title="Mode Phone"><i class="fa-solid fa-mobile-screen-button"></i></button>
-        <button id="btnViewNormal" class="togg-btn" onclick="setViewMode('normal')" title="Mode Normal"><i class="fa-solid fa-table-columns"></i></button>
-        <button id="btnViewDesktop" class="togg-btn" onclick="setViewMode('desktop')" title="Mode Desktop"><i class="fa-solid fa-desktop"></i></button>
+        <button class="togg-btn active theme-opt" onclick="setTheme('light', this)" title="Light Violet"><i class="fa-solid fa-sun"></i></button>
+        <button class="togg-btn theme-opt" onclick="setTheme('dark', this)" title="Dark Blue"><i class="fa-solid fa-moon"></i></button>
+        <button class="togg-btn theme-opt" onclick="setTheme('neon', this)" title="Neon Cyberpunk"><i class="fa-solid fa-bolt"></i></button>
       </div>
-
-      <!-- TOGGLE THEME MODE -->
-      <div class="toggle-box">
-        <button class="togg-btn active theme-opt" onclick="setTheme('light', this)" title="Light"><i class="fa-solid fa-sun"></i></button>
-        <button class="togg-btn theme-opt" onclick="setTheme('dark', this)" title="Dark Space"><i class="fa-solid fa-moon"></i></button>
-        <button class="togg-btn theme-opt" onclick="setTheme('neon', this)" title="Cyber Aura"><i class="fa-solid fa-bolt"></i></button>
-      </div>
-
-      <div id="headerUserInfo" style="display:none; align-items:center; gap:6px;">
-        <div class="user-pill">
-          <span id="topTokoName">TOKO</span>
-          <span class="kode-badge" id="topTokoKode">-</span>
-        </div>
-        <button class="btn-keluar" onclick="handleLogout()"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+      <div id="headerUserInfo" style="display:none; align-items:center; gap:10px;">
+        <button onclick="handleLogout()" style="background:rgba(225,29,72,0.1); color:#e11d48; border:1px solid rgba(225,29,72,0.2); padding:8px 12px; border-radius:12px; cursor:pointer; font-weight:bold; transition:0.2s;"><i class="fa-solid fa-power-off"></i></button>
       </div>
     </div>
   </header>
 
-  <!-- 1. AUTH SCREEN -->
   <section id="authSection" class="portal-container">
     <div id="authContainer">
-      <div>
-        <div class="sub-badge"><i class="fa-solid fa-circle fa-2xs"></i> ENTERPRISE RETAIL OPERATING SYSTEM</div>
-        <h1 class="welcome-title">Selamat datang di<br><span>BrandRetailCortex.store</span></h1>
-        <p class="welcome-subtitle">Smart Retail. One Powerful Platform. <b>Manage. Monitor. Optimize.</b></p>
-        <div class="welcome-pills">
-          <div class="pill"><i class="fa-solid fa-bolt"></i> High-Speed Gateway</div>
-          <div class="pill"><i class="fa-solid fa-shield-halved"></i> Encrypted Node</div>
-          <div class="pill"><i class="fa-solid fa-mobile-screen"></i> 1 Akun = 1 Perangkat</div>
-        </div>
+      <div style="text-align:center; margin-bottom: 30px;">
+        <img src="https://img.icons8.com/fluency/96/fingerprint.png" class="real-mod-img">
+        <h1 style="font-size: 28px; font-weight: 900; margin-top:10px;">Login <span style="color:var(--primary);">Gateway</span></h1>
       </div>
-
       <div class="auth-card">
-        <div style="display:flex; background:var(--input-bg); border-radius:12px; padding:4px; margin-bottom:16px;">
-          <button id="tabBtnLogin" onclick="switchTab('login')" style="flex:1; padding:8px; border:none; border-radius:8px; background:var(--card-bg); font-weight:700; cursor:pointer; color:var(--text); font-size:12px;">Masuk</button>
-          <button id="tabBtnReg" onclick="switchTab('reg')" style="flex:1; padding:8px; border:none; border-radius:8px; background:transparent; font-weight:700; cursor:pointer; color:var(--text-muted); font-size:12px;">Daftar Baru</button>
-        </div>
-
         <form id="formLogin" onsubmit="handleLogin(event)">
-          <div class="form-group">
-            <label class="form-label">KODE TOKO</label>
-            <input type="text" id="loginKode" class="form-input" placeholder="Masukkan kode toko..." required>
-          </div>
-          <div class="form-group">
-            <label class="form-label">PIN</label>
-            <input type="password" id="loginPin" class="form-input" placeholder="••••••" required>
-          </div>
-          <button type="submit" class="btn-open-modul" style="margin-top:12px;">Masuk ke Portal</button>
-        </form>
-
-        <form id="formRegister" style="display:none;" onsubmit="handleRegister(event)">
-          <div class="form-group">
-            <label class="form-label">KODE TOKO</label>
-            <input type="text" id="regKode" class="form-input" placeholder="Misal: MN11" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label">NAMA TOKO</label>
-            <input type="text" id="regNama" class="form-input" placeholder="Nama Toko..." required>
-          </div>
-          <div class="form-group">
-            <label class="form-label">NO. WHATSAPP</label>
-            <input type="text" id="regWa" class="form-input" placeholder="08xxxxxxxxxx" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label">PIN BARU</label>
-            <input type="password" id="regPin" class="form-input" placeholder="6 digit PIN" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label">DURASI BERLANGGANAN</label>
-            <select id="regDurasi" class="form-select">
-              <option value="1 BULAN">1 Bulan</option>
-              <option value="3 BULAN">3 Bulan</option>
-              <option value="6 BULAN">6 Bulan</option>
-              <option value="PERMANENT">Permanent</option>
-            </select>
-          </div>
-          <button type="submit" class="btn-open-modul" style="margin-top:12px;"><i class="fa-solid fa-location-crosshairs"></i> Konfirmasi Lokasi & Daftar</button>
+          <input type="text" id="loginKode" class="form-input" placeholder="Masukkan ID Store..." required>
+          <input type="password" id="loginPin" class="form-input" placeholder="Security PIN ••••••" required>
+          <button type="submit" class="btn-auth">START SESSION</button>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- 2. DASHBOARD PORTAL CLIENT -->
   <main id="portalDashboard" class="portal-container" style="display:none;">
     
     <div id="warningExpBanner">
       <div class="warning-left">
-        <i class="fa-solid fa-triangle-exclamation"></i>
+        <img src="https://img.icons8.com/fluency/48/box-important.png" class="real-img-small">
         <div>
-          <strong style="display:block; font-size:12px;">Pemberitahuan Masa Berlaku Akses</strong>
-          <span style="font-size:11px;" id="warningExpMsg">Masa sewa layanan akan segera berakhir.</span>
+          <strong style="display:block; font-size:13px;">Pemberitahuan Layanan</strong>
+          <span style="font-size:12px;" id="warningExpMsg">Masa sewa layanan akan segera berakhir.</span>
         </div>
       </div>
       <div>
-        <span class="kode-badge" style="background:#fef3c7; color:#92400e; padding:4px 8px; font-size:10px;" id="badgeSisaHari">Sisa: - Hari</span>
+        <span class="kode-badge" style="background:#fef3c7; color:#b45309; padding:6px 12px; font-size:12px;" id="badgeSisaHari">Sisa: - Hari</span>
       </div>
     </div>
 
-    <section class="welcome-card">
-      <div class="sub-badge"><i class="fa-solid fa-circle fa-2xs"></i> ENTERPRISE RETAIL SYSTEM</div>
-      <h1 class="welcome-title">WELCOME TO <span>BRANDRETAILCORTEX.STORE</span></h1>
-      <p class="welcome-subtitle">Smart Retail. One Powerful Platform... <b>Manage. Monitor. Optimize.</b></p>
-      <div class="welcome-pills">
-        <div class="pill"><i class="fa-solid fa-bolt"></i> High-Speed Gateway</div>
-        <div class="pill"><i class="fa-solid fa-rotate"></i> Realtime Sync</div>
-        <div class="pill"><i class="fa-solid fa-layer-group"></i> Multi-User Auth</div>
-      </div>
-    </section>
-
     <section class="card-info">
-      <div class="info-header">
-        <div class="info-profile">
-          <div class="icon-store"><i class="fa-solid fa-store"></i></div>
-          <div>
-            <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;">
-              <span style="font-size:9px; font-weight:800; color:#6366f1; background:#e0e7ff; padding:2px 6px; border-radius:8px;">IDENTITAS TOKO</span>
-              <i class="fa-solid fa-circle fa-2xs" style="color:#10b981;"></i>
-            </div>
-            <h2 style="font-size:18px; font-weight:900;" id="cardTokoName">TOKO</h2>
-            <div style="font-size:11px; color:var(--text-muted); font-weight:700;">KODE: <span id="cardTokoKode" class="kode-badge">-</span></div>
+      <div style="display:flex; align-items:center; gap:20px;">
+        <img src="https://img.icons8.com/fluency/96/shop.png" class="real-mod-img" style="width: 70px; height: 70px; animation-duration: 5s;">
+        <div>
+          <h2 style="font-size:24px; font-weight:900; text-transform:uppercase;" id="cardTokoName">TOKO</h2>
+          <div style="color:var(--text-muted); font-size:13px; font-weight:700; margin-top:4px;">
+            STORE ID: <span id="cardTokoKode" class="kode-badge">-</span>
           </div>
         </div>
-
-        <div style="display:flex; gap:8px;">
-          <button class="btn-keluar" onclick="handleLogout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Ganti Toko</button>
+      </div>
+      
+      <div class="info-sewa-box">
+        <div style="margin-bottom: 4px;">
+          <i class="fa-solid fa-cube" style="color:var(--primary);"></i> Paket: <strong id="paketTxt" style="color:var(--text);">-</strong>
         </div>
-      </div>
-
-      <div class="status-row">
-        <b>STATUS LAYANAN LANGGANAN:</b> <span class="status-pill-online" id="statusBadge">• Aktif</span><br>
-        Paket: <b id="paketTxt">-</b>. Akses seluruh modul operasional ritel aktif terhubung realtime.<br>
-        <span style="font-size:11px; margin-top:2px; display:inline-block;">
-          <i class="fa-regular fa-calendar-check"></i> Jatuh Tempo: <span id="tglBerakhir" style="font-weight:700;">-</span>
-        </span>
-      </div>
-
-      <div class="perm-banner">
-        <i class="fa-solid fa-infinity fa-lg" style="color:#6366f1;" id="bannerExpIcon"></i>
         <div>
-          <h4 style="font-size:13px; font-weight:800;" id="bannerExpTitle">AKSES PERMANEN AKTIF</h4>
-          <p style="font-size:11px; color:var(--text-muted);" id="bannerExpSub">Tanpa Batas Waktu Kadaluarsa</p>
+          <i class="fa-regular fa-calendar-check" style="color:var(--primary);"></i> Berakhir: <strong id="tglBerakhir" style="color:var(--text);">-</strong>
         </div>
       </div>
     </section>
 
     <section>
-      <div class="modul-section-head">
-        <div>
-          <div class="modul-badge"><i class="fa-solid fa-tower-broadcast"></i> <span id="totalModulBadge">0 MODUL UTAMA</span></div>
-          <h2 style="font-size:18px; font-weight:900;">Pusat Ruang Kerja Operasional Toko</h2>
-        </div>
+      <div style="margin-bottom: 24px; display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-size:22px; font-weight:900;">ACTIVE MODULES</h2>
+        <span class="kode-badge" id="totalModulBadge">0 Nodes</span>
       </div>
 
+      <!-- CONTAINER UNTUK MODULES -->
       <div class="modules-grid" id="modulesContainer"></div>
     </section>
-
-    <footer class="modern-footer">
-      <div class="footer-alert-card">
-        <div class="footer-alert-icon"><i class="fa-solid fa-shield-halved"></i></div>
-        <div style="flex:1;">
-          <div class="footer-alert-header">
-            <span class="badge-internal"><i class="fa-solid fa-lock"></i> INTERNAL USE ONLY</span>
-            <span class="badge-system"><i class="fa-solid fa-shield-check"></i> SECURE NODE</span>
-          </div>
-          <p class="footer-desc">Platform dibuat untuk mempercepat, mempermudah, dan meningkatkan akurasi operasional toko.</p>
-          <div class="footer-rules-grid">
-            <div class="rule-item"><i class="fa-solid fa-triangle-exclamation"></i><span>Dilarang menyebarluaskan link / akun kepada pihak luar tanpa izin.</span></div>
-            <div class="rule-item"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Pastikan logout setelah selesai menggunakan modul.</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom-bar">
-        <span style="font-weight:700;"><i class="fa-solid fa-cube" style="color:var(--primary);"></i> BrandRetailCortex.store</span>
-        <span>© 2026 Enterprise OS v2.4</span>
-      </div>
-    </footer>
   </main>
 
-  <!-- MODAL VIEWER IFRAME (IZIN DOWNLOAD & POPUP DIBUKA LENGKAP) -->
   <div id="iframeViewerModal">
     <div class="viewer-header">
-      <div style="display:flex; align-items:center; gap:8px;">
-        <button onclick="closeModuleViewer()" class="btn-viewer-back">
-          <i class="fa-solid fa-arrow-left"></i> Kembali
-        </button>
-        <span style="font-weight:800; font-size:12px; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" id="viewerModulTitle">MODUL</span>
-      </div>
-
-      <div>
-        <span class="status-pill-online"><i class="fa-solid fa-shield-halved"></i> SECURE VIEW</span>
+      <button onclick="closeModuleViewer()" class="btn-viewer-back"><i class="fa-solid fa-arrow-left"></i> BACK</button>
+      <span style="font-weight:900; font-size:14px; letter-spacing:1px; color:var(--primary);" id="viewerModulTitle">MODUL</span>
+      <div style="display:flex; align-items:center; gap:6px; font-size:11px; font-weight:900; color:#10b981; background:rgba(16,185,129,0.1); padding:6px 12px; border-radius:8px;">
+        <i class="fa-solid fa-shield-halved"></i> SECURED
       </div>
     </div>
     <div class="iframe-box">
-      <!-- IZIN DOWNLOAD & POPUP DIBUKA SECARA RESMI -->
       <iframe id="internalFrame" sandbox="allow-scripts allow-forms allow-same-origin allow-downloads allow-popups allow-modals"></iframe>
     </div>
   </div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzuN1LXzT2Jh963ob1LnxuxBdGsjzk6fNbP7hd-oggHZtHtiXuo9nAs47z1yrFqfOo1kQ/exec";
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-          .then(() => console.log("PWA Aktif"))
-          .catch((err) => console.log("SW Gagal:", err));
-      });
-    }
-
-    let localDeviceId = localStorage.getItem("_brc_device_id");
-    if (!localDeviceId) {
-      localDeviceId = 'DEV-' + Math.random().toString(36).substring(2, 9).toUpperCase() + '-' + Date.now();
-      localStorage.setItem("_brc_device_id", localDeviceId);
-    }
-
-    let alertCallback = null;
-    function showCustomAlert(msg, title = "Pemberitahuan", type = "error", callback = null) {
-      document.getElementById('alertTitleTxt').innerText = title;
-      document.getElementById('alertMsgTxt').innerText = msg;
-      
-      const iconWrap = document.getElementById('alertIconWrap');
-      const iconElem = document.getElementById('alertIconElem');
-
-      if (type === "success") {
-        iconWrap.style.background = "rgba(16, 185, 129, 0.12)";
-        iconWrap.style.color = "#10b981";
-        iconElem.className = "fa-solid fa-circle-check";
-      } else {
-        iconWrap.style.background = "rgba(239, 68, 68, 0.12)";
-        iconWrap.style.color = "#ef4444";
-        iconElem.className = "fa-solid fa-circle-exclamation";
-      }
-
-      alertCallback = callback;
-      document.getElementById('customAlertModal').style.display = 'flex';
-    }
-
-    function closeCustomAlert() {
-      document.getElementById('customAlertModal').style.display = 'none';
-      if (alertCallback) {
-        alertCallback();
-        alertCallback = null;
-      }
-    }
-
-    function setViewMode(mode) {
-      document.body.setAttribute('data-view', mode);
-      document.getElementById('btnViewPhone').classList.toggle('active', mode === 'phone');
-      document.getElementById('btnViewNormal').classList.toggle('active', mode === 'normal');
-      document.getElementById('btnViewDesktop').classList.toggle('active', mode === 'desktop');
-      localStorage.setItem('_brc_view_mode_3', mode);
-    }
-
-    const savedView = localStorage.getItem('_brc_view_mode_3');
-    if (savedView) {
-      setViewMode(savedView);
-    } else {
-      setViewMode('phone');
-    }
+    
+    let localDeviceId = localStorage.getItem("_brc_device_id") || ('DEV-' + Math.random().toString(36).substring(2, 9).toUpperCase());
+    localStorage.setItem("_brc_device_id", localDeviceId);
 
     function setTheme(mode, elem) {
       document.body.setAttribute('data-theme', mode);
       document.querySelectorAll('.theme-opt').forEach(b => b.classList.remove('active'));
       if (elem) elem.classList.add('active');
+      localStorage.setItem('_brc_theme', mode);
+      
+      const meta = document.getElementById('metaThemeColor');
+      if (mode === 'light') meta.content = '#f5f3ff';
+      if (mode === 'dark') meta.content = '#0f172a';
+      if (mode === 'neon') meta.content = '#03050a';
     }
 
-    function switchTab(t) {
-      if(t === 'login'){
-        document.getElementById('formLogin').style.display = 'block';
-        document.getElementById('formRegister').style.display = 'none';
-        document.getElementById('tabBtnLogin').style.background = 'var(--card-bg)';
-        document.getElementById('tabBtnLogin').style.color = 'var(--text)';
-        document.getElementById('tabBtnReg').style.background = 'transparent';
-        document.getElementById('tabBtnReg').style.color = 'var(--text-muted)';
-      } else {
-        document.getElementById('formLogin').style.display = 'none';
-        document.getElementById('formRegister').style.display = 'block';
-        document.getElementById('tabBtnReg').style.background = 'var(--card-bg)';
-        document.getElementById('tabBtnReg').style.color = 'var(--text)';
-        document.getElementById('tabBtnLogin').style.background = 'transparent';
-        document.getElementById('tabBtnLogin').style.color = 'var(--text-muted)';
+    const savedTheme = localStorage.getItem('_brc_theme') || 'light';
+    const themeBtnMap = { 'light': 0, 'dark': 1, 'neon': 2 };
+    document.body.setAttribute('data-theme', savedTheme);
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.theme-opt')[themeBtnMap[savedTheme]].classList.add('active');
+    });
+
+    window.addEventListener('load', async () => {
+      const savedUser = localStorage.getItem('_brc_user');
+      if (savedUser) { 
+        const user = JSON.parse(savedUser);
+        updateDisplayDates(user); 
+        showDashboard(user); 
+      } else { 
+        document.getElementById('loadingScreen').style.display = 'none'; 
       }
-    }
+    });
 
-    document.addEventListener('contextmenu', e => e.preventDefault());
-    document.onkeydown = function(e) {
-      if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74)) || (e.ctrlKey && e.keyCode == 85)) {
-        return false;
-      }
-    };
-
-    function showExpiredNotice(customMsg) {
-      if (customMsg) {
-        document.getElementById('expiredModalMsg').innerHTML = customMsg;
-      }
-      document.getElementById('expiredModal').style.display = 'flex';
-    }
-    function closeExpiredModal() {
-      document.getElementById('expiredModal').style.display = 'none';
-    }
-
-    async function checkServerAccountStatus(user) {
+    async function handleLogin(e) {
+      e.preventDefault();
+      document.getElementById('loadingScreen').style.display = 'flex';
+      const payload = { kode_toko: document.getElementById('loginKode').value, pin: document.getElementById('loginPin').value, device_id: localDeviceId, device_info: navigator.userAgent };
       try {
-        const res = await fetch(`${API_URL}?action=check_status&kode_toko=${encodeURIComponent(user.kode_toko)}&device_id=${encodeURIComponent(localDeviceId)}&_t=${Date.now()}`);
-        const data = await res.json();
-        
-        if (!data.valid) {
-          localStorage.removeItem('_brc_user');
-          document.getElementById('portalDashboard').style.display = 'none';
-          document.getElementById('authSection').style.display = 'block';
-          document.getElementById('headerUserInfo').style.display = 'none';
-          document.getElementById('loadingScreen').style.display = 'none';
-
-          showExpiredNotice(data.message || "Akses akun toko telah dinonaktifkan oleh Administrator.");
-          return false;
-        } else {
-          if (data.expired_at !== undefined) {
-            user.expired_at = data.expired_at;
-            user.durasi = data.durasi;
-            user.status = data.status;
-            localStorage.setItem('_brc_user', JSON.stringify(user));
-            updateDisplayDates(user);
-          }
-          return true;
-        }
-      } catch (err) {
-        return true;
-      }
+        const res = await fetch(`${API_URL}?action=login`, { method: 'POST', body: JSON.stringify(payload) });
+        const resData = await res.json();
+        if (resData.success) {
+          localStorage.setItem('_brc_user', JSON.stringify(resData.user));
+          updateDisplayDates(resData.user);
+          showDashboard(resData.user);
+        } else alert(resData.message);
+      } catch(err) { alert("Koneksi gagal."); }
+      document.getElementById('loadingScreen').style.display = 'none';
     }
 
     function updateDisplayDates(user) {
@@ -762,7 +379,7 @@
         if (diffDays <= 7 && diffDays > 0) {
           bannerWarning.style.display = 'flex';
           document.getElementById('badgeSisaHari').innerText = `Sisa: ${diffDays} Hari`;
-          document.getElementById('warningExpMsg').innerText = `Masa berlaku layanan toko Anda tersisa ${diffDays} hari lagi. Mohon koordinasi dengan Administrator.`;
+          document.getElementById('warningExpMsg').innerText = `Masa layanan tersisa ${diffDays} hari. Harap koordinasi dengan Admin.`;
         } else {
           bannerWarning.style.display = 'none';
         }
@@ -771,130 +388,81 @@
       }
 
       if (user.durasi === 'PERMANENT') {
-        document.getElementById('bannerExpTitle').innerText = 'AKSES PERMANEN AKTIF';
-        document.getElementById('bannerExpSub').innerText = 'Tanpa Batas Waktu Kadaluarsa';
-        document.getElementById('tglBerakhir').innerText = 'Permanen';
-        document.getElementById('bannerExpIcon').className = 'fa-solid fa-infinity fa-lg';
+        document.getElementById('tglBerakhir').innerText = 'Permanen (Tanpa Batas)';
       } else {
         const expFormatted = user.expired_at ? new Date(user.expired_at).toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'}) : '-';
-        document.getElementById('bannerExpTitle').innerText = 'AKSES BERLANGGANAN AKTIF';
-        document.getElementById('bannerExpSub').innerText = 'Berlaku hingga: ' + expFormatted;
         document.getElementById('tglBerakhir').innerText = expFormatted;
-        document.getElementById('bannerExpIcon').className = 'fa-solid fa-calendar-check fa-lg';
       }
-      document.getElementById('paketTxt').innerText = user.durasi;
-    }
-
-    window.addEventListener('load', async () => {
-      const savedUser = localStorage.getItem('_brc_user');
-      if (savedUser) {
-        const user = JSON.parse(savedUser);
-        const isValid = await checkServerAccountStatus(user);
-        if (isValid) {
-          showDashboard(user);
-        }
-      } else {
-        document.getElementById('loadingScreen').style.display = 'none';
-      }
-    });
-
-    setInterval(async () => {
-      const savedUser = localStorage.getItem('_brc_user');
-      if (savedUser) {
-        const user = JSON.parse(savedUser);
-        await checkServerAccountStatus(user);
-      }
-    }, 10000);
-
-    async function handleRegister(e) {
-      e.preventDefault();
-      document.getElementById('loadingScreen').style.display = 'flex';
-
-      if (!navigator.geolocation) {
-        showCustomAlert("Perangkat Anda tidak mendukung sensor GPS.", "GPS Error", "error");
-        document.getElementById('loadingScreen').style.display = 'none';
-        return;
-      }
-
-      navigator.geolocation.getCurrentPosition(async (pos) => {
-        const payload = {
-          kode_toko: document.getElementById('regKode').value,
-          nama_toko: document.getElementById('regNama').value,
-          no_wa: document.getElementById('regWa').value,
-          pin: document.getElementById('regPin').value,
-          durasi: document.getElementById('regDurasi').value,
-          device_id: localDeviceId,
-          device_info: navigator.userAgent,
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude
-        };
-
-        try {
-          const res = await fetch(`${API_URL}?action=register`, {
-            method: 'POST',
-            body: JSON.stringify(payload)
-          });
-          const resData = await res.json();
-          showCustomAlert(resData.message, "Informasi Registrasi", resData.success ? "success" : "error", () => {
-            if (resData.success) switchTab('login');
-          });
-        } catch(err) {
-          showCustomAlert("Gagal menghubungi server Google Sheets!", "Koneksi Error", "error");
-        }
-        document.getElementById('loadingScreen').style.display = 'none';
-      }, (err) => {
-        showCustomAlert("Wajib mengizinkan akses lokasi/GPS untuk verifikasi toko!", "Izin Lokasi Ditolak", "error");
-        document.getElementById('loadingScreen').style.display = 'none';
-      }, { enableHighAccuracy: true });
-    }
-
-    async function handleLogin(e) {
-      e.preventDefault();
-      document.getElementById('loadingScreen').style.display = 'flex';
-
-      const payload = {
-        kode_toko: document.getElementById('loginKode').value,
-        pin: document.getElementById('loginPin').value,
-        device_id: localDeviceId,
-        device_info: navigator.userAgent
-      };
-
-      try {
-        const res = await fetch(`${API_URL}?action=login`, {
-          method: 'POST',
-          body: JSON.stringify(payload)
-        });
-        const resData = await res.json();
-        if (resData.success) {
-          localStorage.setItem('_brc_user', JSON.stringify(resData.user));
-          showDashboard(resData.user);
-        } else {
-          if (resData.message && resData.message.toLowerCase().includes("habis")) {
-            showExpiredNotice();
-          } else {
-            showCustomAlert(resData.message || "Kode Toko atau PIN salah!", "Autentikasi Gagal", "error");
-          }
-        }
-      } catch(err) {
-        showCustomAlert("Koneksi gagal. Periksa jaringan internet Anda.", "Koneksi Gagal", "error");
-      }
-      document.getElementById('loadingScreen').style.display = 'none';
+      document.getElementById('paketTxt').innerText = user.durasi || "TRIAL/PRO";
     }
 
     async function showDashboard(user) {
       document.getElementById('authSection').style.display = 'none';
       document.getElementById('headerUserInfo').style.display = 'flex';
       document.getElementById('portalDashboard').style.display = 'block';
-
-      document.getElementById('topTokoName').innerText = user.nama_toko;
-      document.getElementById('topTokoKode').innerText = 'KODE: ' + user.kode_toko;
+      
       document.getElementById('cardTokoName').innerText = user.nama_toko;
       document.getElementById('cardTokoKode').innerText = user.kode_toko;
-
-      updateDisplayDates(user);
-
+      
       await loadModulesClient(user);
       document.getElementById('loadingScreen').style.display = 'none';
+    }
+
+    // =========================================================================
+    // ARRAY GAMBAR CADANGAN (FALLBACK) BIAR 100% PASTI BEDA SEMUA
+    // =========================================================================
+    const fallbackIcons = [
+      { url: 'https://img.icons8.com/fluency/96/dashboard-layout.png', glow: '#8b5cf6' }, 
+      { url: 'https://img.icons8.com/fluency/96/data-configuration.png', glow: '#38bdf8' },
+      { url: 'https://img.icons8.com/fluency/96/rocket.png', glow: '#f43f5e' },            
+      { url: 'https://img.icons8.com/fluency/96/security-shield-green.png', glow: '#10b981' }, 
+      { url: 'https://img.icons8.com/fluency/96/globe.png', glow: '#0ea5e9' },             
+      { url: 'https://img.icons8.com/fluency/96/puzzle.png', glow: '#f59e0b' }             
+    ];
+
+    // FUNGSI PINTAR: Cocokin Kata Kunci Dulu -> Kalau Gagal, Pakai Sistem Antrian
+    function getContextualRealImage(modulName, index) {
+      const n = modulName.toLowerCase();
+      
+      // Kasir / Jual
+      if (n.includes('kasir') || n.includes('pos') || n.includes('jual') || n.includes('transaksi') || n.includes('pay')) {
+        return { url: 'https://img.icons8.com/fluency/96/cash-register.png', glow: '#10b981' };
+      }
+      
+      // == UPDATE: CETAK / SELISIH / STRUK / PRINT == 
+      if (n.includes('cetak') || n.includes('print') || n.includes('selisih') || n.includes('struk') || n.includes('resi') || n.includes('dokumen')) {
+        return { url: 'https://img.icons8.com/fluency/96/print.png', glow: '#6366f1' }; // Printer (Indigo Glow)
+      }
+
+      // Gudang / Stok / Barang
+      if (n.includes('gudang') || n.includes('stok') || n.includes('inventori') || n.includes('produk') || n.includes('barang')) {
+        return { url: 'https://img.icons8.com/fluency/96/open-box.png', glow: '#f59e0b' };
+      }
+      // Laporan / Statistik
+      if (n.includes('laporan') || n.includes('report') || n.includes('analitik') || n.includes('statistik') || n.includes('chart')) {
+        return { url: 'https://img.icons8.com/fluency/96/combo-chart.png', glow: '#8b5cf6' };
+      }
+      // Karyawan / Akun / Member
+      if (n.includes('karyawan') || n.includes('hr') || n.includes('pelanggan') || n.includes('user') || n.includes('member') || n.includes('akun')) {
+        return { url: 'https://img.icons8.com/fluency/96/user-group-man-man.png', glow: '#06b6d4' };
+      }
+      // Keuangan / Uang
+      if (n.includes('uang') || n.includes('finance') || n.includes('akuntansi') || n.includes('biaya') || n.includes('kas')) {
+        return { url: 'https://img.icons8.com/fluency/96/money-bag.png', glow: '#fbbf24' };
+      }
+      
+      // Diskon / Promo
+      if (n.includes('promo') || n.includes('diskon') || n.includes('voucher') || n.includes('sale')) {
+        return { url: 'https://img.icons8.com/fluency/96/discount.png', glow: '#ec4899' };
+      }
+
+      // Pengaturan / Sistem
+      if (n.includes('atur') || n.includes('setting') || n.includes('konfigurasi') || n.includes('sistem')) {
+        return { url: 'https://img.icons8.com/fluency/96/gear.png', glow: '#14b8a6' };
+      }
+      
+      // JIKA NAMA MODUL UNIK & GAK ADA DI KATA KUNCI DI ATAS:
+      return fallbackIcons[index % fallbackIcons.length];
     }
 
     async function loadModulesClient(user) {
@@ -903,81 +471,48 @@
       const container = document.getElementById('modulesContainer');
       container.innerHTML = '';
 
-      const iconList = ['fa-chart-simple', 'fa-file-lines', 'fa-magnifying-glass', 'fa-print', 'fa-boxes-stacked', 'fa-cash-register'];
-
       if (data.modules && data.modules.length > 0) {
-        document.getElementById('totalModulBadge').innerText = `${data.modules.length} MODUL UTAMA`;
-
+        document.getElementById('totalModulBadge').innerText = `${data.modules.length} Nodes`;
+        
         data.modules.forEach((mod, index) => {
-          const randomIcon = iconList[index % iconList.length];
+          // Ambil Gambar Nyata dengan index antrian biar pasti beda!
+          const imgData = getContextualRealImage(mod.nama_modul, index);
+          
           const card = document.createElement('div');
           card.className = 'module-card';
+          
           card.innerHTML = `
-            <div>
-              <div class="mod-top">
-                <div class="mod-icon-box"><i class="fa-solid ${randomIcon}"></i></div>
-                <span class="status-pill-online"><i class="fa-solid fa-circle fa-2xs"></i> ONLINE</span>
-              </div>
-              <h3 class="mod-title">${mod.nama_modul}</h3>
-              <p class="mod-desc">Integrasi sistem ${mod.nama_modul} terhubung langsung dengan basis data toko.</p>
-
-              <div class="kredensial-box">
-                <div class="kred-label">
-                  <span><i class="fa-solid fa-shield-halved"></i> KREDENSIAL KHUSUS MODUL</span>
-                  <span style="font-size:9px;">TERKUNCI OTOMATIS</span>
-                </div>
-                <div class="kred-inputs">
-                  <div class="kred-pill">
-                    <span>ID: ${user.kode_toko}</span>
-                    <i class="fa-regular fa-copy" style="cursor:pointer;" onclick="copyText('${user.kode_toko}')"></i>
-                  </div>
-                  <div class="kred-pill">
-                    <span>PIN: ******</span>
-                    <i class="fa-solid fa-lock"></i>
-                  </div>
-                </div>
-              </div>
+            <div class="real-icon-stage" style="--icon-glow: ${imgData.glow};">
+              <img src="${imgData.url}" class="real-mod-img" alt="${mod.nama_modul}">
+            </div>
+            
+            <h3 class="mod-title">${mod.nama_modul}</h3>
+            <p class="mod-desc">Sinkronisasi operasional 2 arah (Real-Time).</p>
+            
+            <div class="kredensial-box">
+              <span style="color:var(--text-muted);"><i class="fa-solid fa-fingerprint"></i> ID: ${user.kode_toko}</span>
+              <span style="color:var(--text-muted);"><i class="fa-solid fa-lock"></i> PIN: ***</span>
             </div>
 
-            <button class="btn-open-modul" onclick="openInternalModule('${mod.nama_modul}', '${mod.url}')">
-              <i class="fa-solid fa-bolt"></i> BUKA RUANG KERJA MODUL
+            <button class="btn-launch-modern" onclick="openInternalModule('${mod.nama_modul}', '${mod.url}')">
+              INITIALIZE <i class="fa-solid fa-bolt" style="margin-left:4px;"></i>
             </button>
           `;
           container.appendChild(card);
         });
-      } else {
-        document.getElementById('totalModulBadge').innerText = `0 MODUL`;
-        container.innerHTML = `
-          <div style="grid-column: 1/-1; text-align:center; padding:36px; background:var(--card-bg); border-radius:18px; border:1px solid var(--card-border);">
-            <i class="fa-solid fa-folder-open fa-2x" style="color:var(--text-muted); margin-bottom:8px;"></i>
-            <h4 style="font-size:14px;">Belum Ada Modul Ditambahkan</h4>
-            <p style="color:var(--text-muted); font-size:12px; margin-top:2px;">Admin owner belum mendaftarkan tautan modul web operasional.</p>
-          </div>
-        `;
       }
     }
 
     function openInternalModule(nama, url) {
-      document.getElementById('viewerModulTitle').innerText = nama.toUpperCase();
-      const frame = document.getElementById('internalFrame');
-      frame.src = url;
+      document.getElementById('viewerModulTitle').innerText = nama;
+      document.getElementById('internalFrame').src = url;
       document.getElementById('iframeViewerModal').style.display = 'flex';
     }
-
     function closeModuleViewer() {
       document.getElementById('internalFrame').src = '';
       document.getElementById('iframeViewerModal').style.display = 'none';
     }
-
-    function copyText(txt) {
-      navigator.clipboard.writeText(txt);
-      showCustomAlert("Tersalin ke clipboard: " + txt, "Berhasil Disalin", "success");
-    }
-
-    function handleLogout() {
-      localStorage.removeItem('_brc_user');
-      location.reload();
-    }
+    function handleLogout() { localStorage.removeItem('_brc_user'); location.reload(); }
   </script>
 </body>
 </html>
